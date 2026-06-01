@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: keen-hopper-721bd28f10-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-ef0ddf-coll-c85a80f6ff394869a6a3bffaade4bc0a/ # e.g. /infallible-naveen-... keen-hopper-721bd28f10/
+  scaleTargetRef:
+    name: keen-hopper-721bd28f10-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: keen-hopper-721bd28f10-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
